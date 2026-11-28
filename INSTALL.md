@@ -11,9 +11,19 @@
 ```yaml
 ---
 name: strategy-radar
+version: 0.1.0
+category: research
 description: 用顶级机构的方法论做行业研判与职业战略……
 ---
 ```
+
+### 方式零：SkillHub 一键安装
+
+```bash
+skillhub install strategy-radar
+```
+
+SkillHub 会把技能装进 `~/.claude/skills/`（或 `~/.cursor/skills/`），Claude Code、Cursor、WorkBuddy、QClaw 都能直接调用。没装 CLI 的话先看 https://skillhub.cn/install/skillhub.md。
 
 ### DeepSeek Harness / DSH
 

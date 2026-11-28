@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/<owner>/strategy-radar/assets/profile.schema.json",
+  "$id": "strategy-radar/profile.schema.json",
   "title": "Strategy Radar · 用户画像",
   "description": "用于行业扫描与路径建模的最小画像。缺项允许留空，但要在输出中标注为「假设」。",
   "type": "object",

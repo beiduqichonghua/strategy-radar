@@ -8,8 +8,8 @@ push_to_github.py — 在「只有 api.github.com 可达、没有 gh CLI」的�
 
 用法
 ----
-  set GITHUB_TOKEN=ghp_xxx            # Windows
-  export GITHUB_TOKEN=ghp_xxx         # macOS / Linux
+  set GITHUB_TOKEN=<your-token>       # Windows
+  export GITHUB_TOKEN=<your-token>    # macOS / Linux
 
   python tools/push_to_github.py --repo strategy-radar --description "行业研判与职业战略工作流"
   python tools/push_to_github.py --repo strategy-radar --private --dry-run
