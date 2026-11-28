@@ -1,0 +1,3 @@
+# 核心脚本只用标准库，以下为可选增强
+pyyaml>=6.0        # 读取 assets/profile.example.yaml
+matplotlib>=3.7    # 生成收入曲线图

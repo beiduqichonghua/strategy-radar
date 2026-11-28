@@ -1,0 +1,21 @@
+# 生成物
+out/
+*.png
+!assets/*.png
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# 临时
+*.tmp
+*.bak

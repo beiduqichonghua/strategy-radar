@@ -1,0 +1,61 @@
+# ============================================================
+# Strategy Radar · 路径建模输入示例
+# 用法：python scripts/income_model.py --profile assets/profile.example.yaml
+# 说明：所有金额单位由 meta.currency 决定，本文件用「千美元」
+# ============================================================
+
+meta:
+  title: "三条候选路径对比"
+  currency: USD_k        # USD_k = 千美元；也可写 CNY_wan（万元人民币）
+  years: 20              # 模拟年数
+  discount: 0.03         # 折现率，用于累计收入
+
+# 可选的画像片段（供报告引用，脚本不强制使用）
+profile:
+  field: "数学"
+  level: "本科高年级"
+  years_available: 4
+  risk_tolerance: 4
+  income_target: { amount: 300, currency: USD_k, by_year: 30 }
+
+paths:
+  # ---------- 主路径：期望值最高 ----------
+  - id: quant_us
+    label: "顶级量化 · 美国"
+    color: "#ff6b3d"
+    start: 430           # 第 0 年年收入（含奖金）
+    cap: 1050            # 中位的长期天花板
+    tau: 6               # 达到天花板的时间常数（年）
+    drift: 26            # 天花板之上的线性增长（每年 +26k）
+    survival_10y: 0.50   # 10 年留存率
+    fallback: 200        # 被淘汰后转行的年收入
+    percentiles: [250, 500, 1000, 1600, 3000]   # 第 10 年的 P10/P25/P50/P75/P90
+
+  # ---------- 保守路径：方差最小 ----------
+  - id: bigtech
+    label: "大厂软件工程"
+    color: "#6aa9ff"
+    start: 200
+    cap: 480
+    tau: 7
+    drift: 8
+    survival_10y: 0.80
+    fallback: 120
+    percentiles: [120, 220, 380, 520, 800]
+
+  # ---------- 右尾路径：成功概率低，天花板高 ----------
+  - id: phd_academia
+    label: "读博 → 教职"
+    color: "#e05c8a"
+    start: 38            # 博士津贴
+    cap: 200
+    tau: 12
+    drift: 4
+    survival_10y: 0.35   # 能拿到 tenure-track 的比例
+    fallback: 150        # 去工业界的收入
+    percentiles: [55, 120, 180, 250, 400]
+    # 分段路径：前 5 年博士、5-7 年博后、7 年后教职
+    segments:
+      - { years: 5, income: 38 }
+      - { years: 2, income: 65 }
+      - { years: 13, income_start: 145, growth: 8 }
